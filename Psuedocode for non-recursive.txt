@@ -1,0 +1,33 @@
+START
+
+Display "Enter the number of rows and columns: "
+INPUT n
+
+DECLARE matrix[n][n]
+
+FOR i ← 0 TO n - 1 DO
+    DISPLAY "Enter row  (i + 1)" 
+    
+    FOR j ← 0 TO n - 1 DO
+        DO
+            INPUT matrix[i][j]
+
+            IF matrix[i][j] > 100 OR matrix[i][j] < -100 THEN
+                DISPLAY "Error: must be between -100 and 100. Re-enter: "
+        WHILE matrix[i][j] > 100 OR matrix[i][j] < -100
+    END FOR
+END FOR
+
+left ← 0
+right ← 0
+
+FOR i ← 0 TO n - 1 DO
+    left ← left + matrix[i][i]
+    right ← right + matrix[i][n - 1 - i]
+END FOR
+
+DISPLAY "Left diagonal = ", left
+DISPLAY "Right diagonal = ", right
+DISPLAY "Absolute difference = ", ABS(left - right)
+
+END

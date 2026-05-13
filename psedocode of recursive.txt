@@ -1,0 +1,65 @@
+ASSIGNING:
+Function assign_values(n, matrix, row, col)
+
+    IF row = n
+        RETURN   //base case          
+
+    INPUT value
+
+    IF value NOT between -100 and 100
+        DISPALY error
+        Call assign_values(n, matrix, row, col)
+        RETURN	  // 2nd base case
+
+    matrix[row][col] <- value
+
+    IF col < n-1
+        Call assign_values(n, matrix, row, col+1)
+    ELSE
+        Call assign_values(n, matrix, row+1, 0)
+
+End Function
+
+
+
+
+Function calculateDiagonals(n, matrix, i, left, right)
+
+    IF i = n
+        IF left > right
+            RETURN left
+        ELSE
+            RETURN right
+
+    left <- left + matrix[i][i]
+    right <- right + matrix[i][n-1-i]
+
+    CALL calculateDiagonals(n, matrix, i+1, left, right)
+
+End Function
+
+
+
+
+
+MAIN:  
+start
+
+INPUT n
+WHILE n < 2
+    DISPLAY "Enter valid number"
+    INPUT n
+END WHILE
+
+create matrix[n][n]
+
+CALL assign_values(n, matrix, 0, 0)
+left <- 0
+right <- 0
+
+CALL calculateDiagonals(n, matrix, 0, left, right)
+DISPLAY absolute value of (left - right)
+DISPLAY left and right
+DISPLAY maximum of left and right
+
+END
